@@ -1,8 +1,8 @@
 apply plugin: 'java'
 
 compileJava {
-    sourceCompatibility = '21'
-    targetCompatibility = '21'
+    sourceCompatibility = '25'
+    targetCompatibility = '25'
 }
 
 //add dependencies for plugins needed to run the build
@@ -16,7 +16,6 @@ buildscript {
     }
     dependencies {
         classpath 'org.gretty:gretty:5.0.2'
-        classpath 'org.junit.platform:junit-platform-gradle-plugin:1.0.1'
     }
 }
 
@@ -26,7 +25,7 @@ apply plugin: 'idea'
 
 idea {
     module {
-        jdkName = '21'
+        jdkName = '25'
     }
 }
 
@@ -68,7 +67,8 @@ farm {
     webapp ':project-service'
 }
 
-task farmWars(dependsOn: war, type: Copy) {
+tasks.register('farmWars', Copy) {
+    dependsOn war
     from('.') {
         include '**/*.war'
     }
@@ -79,7 +79,6 @@ task farmWars(dependsOn: war, type: Copy) {
 //Until then, give them all a basic java build
 subprojects {
     apply plugin: 'java'
-    apply plugin: 'org.junit.platform.gradle.plugin'
 
     repositories {
         maven { url "https://repo.osgeo.org/repository/release/" }
@@ -95,13 +94,18 @@ subprojects {
         implementation("com.fasterxml.jackson.core:jackson-databind:2.18.2")
 
         // JUnit 5
-        testImplementation(group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.1.0')
+        testImplementation(platform('org.junit:junit-bom:5.13.4'))
+        testImplementation('org.junit.jupiter:junit-jupiter')
 
         // Mocking Framework
-        testImplementation(group: 'org.mockito', name: 'mockito-core', version: '3.5.15')
+        testImplementation(group: 'org.mockito', name: 'mockito-core', version: '5.20.0')
 
         // Test Runtime
-        testRuntimeOnly(group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: '5.1.0')
+        testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+    }
+
+    test {
+        useJUnitPlatform()
     }
 }
 
@@ -138,7 +142,7 @@ test {
 
             // versions
             def geotoolsVersion = '32.1'
-            def jerseyVersion = '3.1.10'
+            def jerseyVersion = '3.1.12'
             def swaggerVersion = '2.2.28'
 
             //geotools
