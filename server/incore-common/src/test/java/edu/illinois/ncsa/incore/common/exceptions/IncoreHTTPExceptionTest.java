@@ -1,6 +1,6 @@
 package edu.illinois.ncsa.incore.common.exceptions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import jakarta.ws.rs.core.Response;
 
