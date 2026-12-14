@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.31.0] - 2026-12-14
+
+### Changed
+- Java 11 to Java 25, Gradle to 9.2.1, Jetty to 12 (ee10), Jersey to 3.1.12, Mockito to 5.20.0 and JUnit to 5.13.4 [#395](https://github.com/IN-CORE/incore-services/issues/395)
+- Docker images now build the war files in a Gradle build stage instead of copying jars from the GitHub build action [#396](https://github.com/IN-CORE/incore-services/issues/396)
+
 ## [1.30.0] - 2025-09-19
 
 ### Fixed
